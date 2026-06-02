@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OU~ICHAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark-green: #3a4a1e;
+    --mid-green: #4a5e28;
+    --light-green: #b5c97a;
+    --cream-bg: #e8e4d5;
+    --card-bg: #d4c9b0;
+    --warm-beige: #c4b89a;
+    --red-btn: #c0392b;
+    --red-hover: #a93226;
+    --white-card: #f5f0e8;
+    --text-dark: #2c2c1e;
+    --text-muted: #6b6b4e;
+    --selected-border: #5dbb6e;
+    --gold: #c8981a;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--dark-green);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== PAGES ===== */
+  .page { display:none; min-height:100vh; flex-direction:column; }
+  .page.active { display:flex; }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: var(--mid-green);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .header-center { display:flex; align-items:center; gap:12px; }
+  .logo-circle {
+    width:60px; height:60px;
+    background: var(--white-card);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Noto Serif JP', serif;
+    font-size:10px;
+    color: var(--dark-green);
+    text-align:center;
+    line-height:1.3;
+    font-weight:700;
+  }
+  .logo-text {
+    font-size:32px; font-weight:800;
+    color: var(--white-card);
+    letter-spacing:2px;
+  }
+  .header-nav { display:flex; gap:30px; }
+  .header-nav a {
+    color:var(--white-card); text-decoration:none;
+    font-weight:600; font-size:15px; letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .header-right { display:flex; gap:12px; align-items:center; }
+  .btn-signin {
+    background:var(--white-card); color:var(--dark-green);
+    border:none; padding:10px 22px; border-radius:50px;
+    font-family:'Outfit',sans-serif; font-weight:600; font-size:14px;
+    cursor:pointer; display:flex; align-items:center; gap:8px;
+    transition:all .2s;
+  }
+  .btn-signin:hover { background:#fff; transform:scale(1.03); }
+  .btn-order-now {
+    background:var(--red-btn); color:#fff;
+    border:none; padding:10px 24px; border-radius:50px;
+    font-family:'Outfit',sans-serif; font-weight:700; font-size:14px;
+    letter-spacing:1px; cursor:pointer;
+    transition:all .2s;
+  }
+  .btn-order-now:hover { background:var(--red-hover); transform:scale(1.03); }
+
+  /* ===== SEIGAIHA PATTERN ===== */
+  .seigaiha {
+    background-color: var(--cream-bg);
+    background-image: 
+      radial-gradient(circle at 50% 0%, transparent 45%, rgba(180,165,130,0.3) 45%, rgba(180,165,130,0.3) 55%, transparent 55%),
+      radial-gradient(circle at 0% 50%, transparent 45%, rgba(180,165,130,0.3) 45%, rgba(180,165,130,0.3) 55%, transparent 55%),
+      radial-gradient(circle at 100% 50%, transparent 45%, rgba(180,165,130,0.3) 45%, rgba(180,165,130,0.3) 55%, transparent 55%);
+    background-size: 60px 60px;
+  }
+
+  /* ===== LANDING PAGE ===== */
+  #page-landing .body { display:flex; flex:1; }
+  .landing-left {
+    background: #2c3a14;
+    width:35%; padding:40px 40px;
+    display:flex; flex-direction:column; justify-content:center;
+    position:relative;
+  }
+  .landing-side-text {
+    position:absolute; right:30px; top:50%; transform:translateY(-50%);
+    writing-mode:vertical-rl; text-orientation:mixed;
+    font-family:'Noto Serif JP', serif;
+    color: rgba(180,200,140,0.7); font-size:12px; letter-spacing:4px;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .landing-side-dot {
+    width:6px; height:6px; border-radius:50%;
+    background: var(--red-btn); display:inline-block;
+  }
+  .landing-headline {
+    font-size:54px; font-weight:800;
+    color: var(--white-card); line-height:1.1;
+    margin-bottom:12px;
+  }
+  .landing-underline {
+    width:80px; height:3px; background:var(--light-green);
+    margin-bottom:20px;
+  }
+  .landing-sub {
+    color: rgba(220,215,195,0.8); font-size:17px; font-weight:300;
+    line-height:1.5; margin-bottom:40px;
+  }
+  .landing-right {
+    flex:1; position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .food-hero {
+    width:540px; height:540px;
+    border-radius:50%;
+    background: rgba(200,190,165,0.25);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .food-hero::before {
+    content:'';
+    position:absolute; inset:30px;
+    border-radius:50%;
+    background: rgba(200,190,165,0.2);
+  }
+  .food-emoji {
+    font-size:200px; position:relative; z-index:1;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+  }
+
+  /* ticker */
+  .ticker {
+    background: var(--light-green); padding:12px 40px;
+    display:flex; align-items:center; gap:20px;
+    font-weight:600; color: var(--dark-green); font-size:14px;
+    flex-shrink:0;
+  }
+  .ticker-label {
+    background: var(--dark-green); color:var(--light-green);
+    padding:4px 12px; border-radius:4px; font-size:12px;
+    white-space:nowrap;
+  }
+  .ticker-arrow { margin-left:auto; font-weight:700; cursor:pointer; }
+
+  /* ===== LOGIN PAGE ===== */
+  #page-login .body { display:flex; flex:1; }
+  .login-left {
+    background:#2c3a14; width:40%;
+    padding:60px 50px;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .login-title-jp {
+    font-family:'Noto Serif JP', serif;
+    font-size:42px; font-weight:700;
+    color: var(--white-card); margin-bottom:4px;
+  }
+  .login-title-en {
+    color: var(--text-muted); font-size:20px; font-weight:400;
+    margin-bottom:40px;
+  }
+  .input-field {
+    width:100%; padding:16px 20px;
+    background: var(--white-card);
+    border:2px solid transparent; border-radius:12px;
+    font-family:'Outfit',sans-serif; font-size:15px;
+    color: var(--text-muted); margin-bottom:14px;
+    outline:none; transition: border .2s;
+  }
+  .input-field:focus { border-color: var(--selected-border); }
+  .btn-signin-main {
+    width:60%; display:block; margin:10px auto 0;
+    padding:14px; background:transparent;
+    border:2px solid var(--selected-border); border-radius:50px;
+    color:var(--white-card); font-family:'Outfit',sans-serif;
+    font-weight:600; font-size:16px; cursor:pointer;
+    transition:all .2s;
+  }
+  .btn-signin-main:hover { background:var(--selected-border); color:var(--dark-green); }
+  .login-divider {
+    text-align:center; color:rgba(200,200,180,0.6);
+    margin:20px 0; font-size:13px;
+  }
+  .login-alt { display:flex; gap:14px; justify-content:center; }
+  .btn-alt {
+    padding:12px 24px; border-radius:50px;
+    border:none; background:var(--white-card);
+    font-family:'Outfit',sans-serif; font-weight:600;
+    font-size:14px; cursor:pointer; display:flex;
+    align-items:center; gap:8px; transition:all .2s;
+    color:var(--text-dark);
+  }
+  .btn-alt:hover { transform:scale(1.04); }
+  .login-right {
+    flex:1; display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .login-food-stack {
+    display:flex; gap:20px; align-items:flex-end;
+    font-size:120px;
+  }
+  .login-food-stack span:nth-child(2) { margin-bottom:40px; font-size:90px; }
+
+  /* ===== TWO-COLUMN LAYOUT (order pages) ===== */
+  .order-layout { display:flex; flex:1; }
+  .order-sidebar {
+    background:#2c3a14; width:32%; padding:40px;
+    display:flex; flex-direction:column; align-items:flex-start;
+  }
+  .user-badge {
+    background:var(--white-card); border-radius:16px;
+    padding:16px 22px; display:flex; align-items:center; gap:14px;
+    margin-bottom:40px; width:100%;
+  }
+  .user-avatar {
+    width:48px; height:48px; background:var(--text-dark);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:24px;
+  }
+  .user-name { font-weight:700; font-size:16px; color:var(--text-dark); }
+  .sidebar-title {
+    color:var(--white-card); font-size:42px; font-weight:800;
+    line-height:1.1; margin-bottom:12px;
+  }
+  .sidebar-divider { width:100%; height:2px; background:rgba(255,255,255,0.2); margin:12px 0 20px; }
+  .sidebar-sub { color:rgba(200,200,180,0.7); font-size:14px; line-height:1.5; }
+  .order-main { flex:1; padding:40px; display:flex; flex-direction:column; justify-content:center; }
+
+  /* ===== ORDER TYPE ===== */
+  .order-type-cards { display:flex; gap:24px; justify-content:center; margin-bottom:40px; }
+  .type-card {
+    background:var(--card-bg); border-radius:20px;
+    padding:40px 50px; text-align:center; cursor:pointer;
+    border:3px solid transparent; transition:all .2s;
+    position:relative;
+  }
+  .type-card:hover { background:var(--warm-beige); }
+  .type-card.selected { border-color:var(--selected-border); }
+  .type-card .check {
+    position:absolute; top:10px; right:10px;
+    width:28px; height:28px; background:var(--selected-border);
+    border-radius:50%; display:none; align-items:center;
+    justify-content:center; color:#fff; font-size:14px;
+  }
+  .type-card.selected .check { display:flex; }
+  .type-card .icon { font-size:60px; margin-bottom:14px; }
+  .type-card .label { font-weight:700; font-size:16px; color:var(--text-dark); }
+
+  /* ===== MENU PAGE ===== */
+  .menu-sidebar-tabs {
+    margin-top:20px; width:100%; display:flex; flex-direction:column; gap:10px;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,0.08); border:none;
+    color:var(--white-card); padding:16px 24px;
+    border-radius:10px; font-family:'Outfit',sans-serif;
+    font-weight:600; font-size:16px; text-align:left;
+    cursor:pointer; transition:all .2s; position:relative;
+  }
+  .tab-btn.active { background:rgba(255,255,255,0.15); }
+  .tab-underline {
+    position:absolute; bottom:0; left:0;
+    height:3px; width:60%; background:var(--light-green);
+    border-radius:2px; transition:all .3s;
+  }
+  .menu-grid {
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:16px; flex:1;
+  }
+  .menu-card {
+    background:var(--card-bg); border-radius:16px;
+    padding:16px; cursor:pointer;
+    border:3px solid transparent; transition:all .2s;
+    position:relative; display:flex; flex-direction:column;
+  }
+  .menu-card:hover { background:var(--warm-beige); }
+  .menu-card.selected { border-color:var(--selected-border); }
+  .menu-card .check {
+    position:absolute; top:8px; right:8px;
+    width:26px; height:26px; background:var(--selected-border);
+    border-radius:50%; display:none; align-items:center;
+    justify-content:center; color:#fff; font-size:12px;
+  }
+  .menu-card.selected .check { display:flex; }
+  .menu-card-top { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .menu-food-img { width:56px; height:56px; border-radius:10px; object-fit:cover; flex-shrink:0; background:var(--card-bg); }
+  .menu-card-info { flex:1; }
+  .menu-card-name { font-weight:700; font-size:14px; color:var(--text-dark); line-height:1.2; }
+  .menu-price-badge {
+    background:var(--gold); color:#fff;
+    border-radius:6px; padding:3px 8px;
+    font-size:12px; font-weight:700; display:inline-block; margin-top:4px;
+  }
+  .menu-desc { font-size:11px; color:var(--text-muted); line-height:1.4; margin-bottom:10px; flex:1; }
+  .menu-qty-row { display:flex; align-items:center; gap:0; }
+  .qty-btn {
+    width:28px; height:28px; border:none; border-radius:50%;
+    font-size:16px; font-weight:700; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:all .15s;
+  }
+  .qty-btn.minus { background:rgba(100,150,100,0.4); color:var(--dark-green); }
+  .qty-btn.plus { background:rgba(100,150,100,0.4); color:var(--dark-green); }
+  .qty-btn:hover { filter:brightness(1.1); transform:scale(1.1); }
+  .qty-num { min-width:28px; text-align:center; font-weight:700; font-size:15px; color:var(--text-dark); }
+  .btn-add {
+    width:100%; padding:8px; border:none;
+    background:var(--white-card); border-radius:8px;
+    font-family:'Outfit',sans-serif; font-weight:600;
+    font-size:13px; cursor:pointer; color:var(--text-dark);
+    transition:all .2s;
+  }
+  .btn-add:hover { background:#fff; }
+
+  /* cart & next row */
+  .menu-bottom-row {
+    display:flex; justify-content:flex-end; align-items:center;
+    gap:14px; margin-top:20px;
+  }
+  .cart-badge {
+    background:var(--dark-green); color:#fff;
+    padding:12px 20px; border-radius:50px;
+    font-weight:700; font-size:15px;
+    display:flex; align-items:center; gap:8px;
+  }
+
+  /* ===== REVIEW PAGE ===== */
+  .review-items {
+    background:var(--card-bg); border-radius:16px; padding:30px;
+    margin-bottom:20px;
+  }
+  .review-row {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 0; border-bottom:2px dotted rgba(100,90,70,0.3);
+    font-size:18px; font-weight:600; color:var(--text-dark);
+  }
+  .review-row:last-child { border-bottom:none; }
+  .review-qty-badge {
+    background:var(--text-dark); color:#fff;
+    border-radius:50%; width:28px; height:28px;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:13px; margin-left:10px;
+  }
+  .review-total {
+    background:var(--mid-green); color:#fff;
+    border-radius:12px; padding:18px 24px;
+    display:flex; justify-content:space-between;
+    font-weight:700; font-size:20px;
+  }
+  .review-footer {
+    display:flex; justify-content:space-between; align-items:center; margin-top:20px;
+  }
+  .btn-edit {
+    background:rgba(255,255,255,0.1); border:none;
+    color:var(--white-card); padding:14px 28px;
+    border-radius:10px; font-family:'Outfit',sans-serif;
+    font-weight:600; font-size:15px; cursor:pointer;
+    transition:all .2s; width:100%;
+  }
+  .btn-edit:hover { background:rgba(255,255,255,0.2); }
+
+  /* ===== PAYMENT PAGE ===== */
+  .payment-cards { display:flex; gap:20px; justify-content:center; margin-bottom:40px; }
+  .pay-card {
+    background:var(--card-bg); border-radius:16px;
+    padding:36px 44px; text-align:center; cursor:pointer;
+    border:3px solid transparent; transition:all .2s;
+    position:relative; min-width:160px;
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+  }
+  .pay-card:hover { background:var(--warm-beige); }
+  .pay-card.selected { border-color:var(--selected-border); }
+  .pay-card .check {
+    position:absolute; top:10px; right:10px;
+    width:26px; height:26px; background:var(--selected-border);
+    border-radius:50%; display:none; align-items:center;
+    justify-content:center; color:#fff; font-size:12px;
+  }
+  .pay-card.selected .check { display:flex; }
+  .pay-card .pay-icon { font-size:44px; }
+  .pay-card .pay-label { font-weight:700; font-size:15px; color:var(--text-dark); }
+  .pay-card .pay-sublabel { font-size:13px; color:var(--text-muted); }
+
+  /* QRIS */
+  .qris-container {
+    background:var(--card-bg); border-radius:20px; padding:30px;
+    display:flex; gap:24px; align-items:center;
+    max-width:680px; margin:0 auto;
+  }
+  .qr-box {
+    background:var(--white-card); border-radius:12px;
+    width:200px; height:200px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:120px; position:relative; overflow:hidden;
+  }
+  .qr-scanlines {
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 4px);
+  }
+  .qr-corner {
+    position:absolute; width:20px; height:20px;
+    border-color:var(--dark-green); border-style:solid; border-width:0;
+  }
+  .qr-corner.tl { top:12px; left:12px; border-top-width:3px; border-left-width:3px; }
+  .qr-corner.tr { top:12px; right:12px; border-top-width:3px; border-right-width:3px; }
+  .qr-corner.bl { bottom:12px; left:12px; border-bottom-width:3px; border-left-width:3px; }
+  .qr-corner.br { bottom:12px; right:12px; border-bottom-width:3px; border-right-width:3px; }
+  .qris-info { flex:1; }
+  .qris-amount { font-size:32px; font-weight:800; color:var(--text-dark); margin-bottom:6px; }
+  .qris-works { font-size:12px; color:var(--text-muted); margin-bottom:12px; }
+  .qris-partners {
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:8px;
+  }
+  .partner-badge {
+    background:var(--white-card); border-radius:8px;
+    padding:6px 8px; font-size:10px; font-weight:700;
+    color:var(--text-dark); text-align:center;
+  }
+
+  /* checking status */
+  .btn-checking {
+    background:var(--dark-green); color:#fff;
+    border:none; padding:16px 40px; border-radius:50px;
+    font-family:'Outfit',sans-serif; font-weight:600; font-size:16px;
+    cursor:pointer; display:flex; align-items:center; gap:10px;
+    margin:24px auto 0; transition:all .3s;
+  }
+  .dots-anim::after {
+    content:'';
+    animation: dots 1.5s infinite;
+  }
+  @keyframes dots {
+    0% { content:''; }
+    33% { content:'.'; }
+    66% { content:'..'; }
+    100% { content:'...'; }
+  }
+
+  /* success state */
+  .success-check {
+    width:140px; height:140px; background:var(--selected-border);
+    border-radius:50%; display:flex; align-items:center;
+    justify-content:center; font-size:70px; color:#fff;
+    flex-shrink:0;
+  }
+  .success-time { font-size:13px; color:var(--text-muted); margin-top:8px; text-align:center; }
+
+  /* ===== RECEIPT PAGE ===== */
+  .receipt-card {
+    background:var(--white-card); border-radius:20px;
+    padding:40px; max-width:600px; margin:0 auto; text-align:center;
+  }
+  .receipt-title { font-size:22px; font-weight:800; color:var(--text-dark); margin-bottom:24px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .order-num-box {
+    background:var(--card-bg); border-radius:14px;
+    padding:20px 40px; margin:0 auto 20px;
+    display:inline-block;
+  }
+  .order-num-label { font-size:13px; color:var(--text-muted); }
+  .order-num { font-size:56px; font-weight:900; color:var(--text-dark); line-height:1; }
+  .receipt-meta { color:var(--text-muted); font-size:13px; margin-bottom:20px; line-height:1.8; }
+  .btn-download {
+    background:var(--dark-green); color:#fff;
+    border:none; padding:12px 24px; border-radius:10px;
+    font-family:'Outfit',sans-serif; font-weight:600; font-size:14px;
+    cursor:pointer; transition:all .2s; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-download:hover { background:var(--mid-green); }
+
+  /* ===== MEMBER PAGE ===== */
+  .member-main { flex:1; padding:30px; display:flex; flex-direction:column; gap:16px; }
+  .status-card {
+    background:var(--white-card); border-radius:16px; padding:24px;
+  }
+  .order-progress { display:flex; align-items:center; gap:16px; margin-bottom:12px; }
+  .prog-step { display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .prog-icon {
+    width:48px; height:48px; border-radius:50%;
+    background:var(--selected-border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px;
+  }
+  .prog-icon.inactive { background:var(--card-bg); }
+  .prog-line { flex:1; height:2px; background:var(--card-bg); }
+  .prog-line.done { background:var(--selected-border); }
+  .order-num-tag {
+    background:var(--card-bg); border-radius:10px;
+    padding:10px 20px; text-align:center; margin-left:auto;
+  }
+  .order-num-tag .small { font-size:11px; color:var(--text-muted); }
+  .order-num-tag .big { font-size:28px; font-weight:900; color:var(--text-dark); }
+  .status-msg { font-size:13px; color:var(--text-muted); }
+  .points-vouchers { display:flex; gap:14px; }
+  .pv-card {
+    flex:1; background:var(--white-card); border-radius:14px;
+    padding:18px 20px; display:flex; align-items:center; gap:14px;
+  }
+  .pv-icon { font-size:32px; }
+  .pv-label { font-size:12px; color:var(--text-muted); }
+  .pv-value { font-size:20px; font-weight:800; color:var(--text-dark); }
+  .promo-banner {
+    background: linear-gradient(135deg, #7b3fa0, #4a2875);
+    border-radius:16px; overflow:hidden;
+    height:120px; display:flex; align-items:center;
+    justify-content:center; font-size:50px; gap:20px;
+    position:relative;
+  }
+  .promo-confetti {
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size:20px 20px;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn-red {
+    background:var(--red-btn); color:#fff;
+    border:none; padding:16px 40px; border-radius:50px;
+    font-family:'Outfit',sans-serif; font-weight:700;
+    font-size:15px; letter-spacing:1px; cursor:pointer;
+    transition:all .2s; text-transform:uppercase;
+  }
+  .btn-red:hover { background:var(--red-hover); transform:scale(1.03); }
+  .btn-red:disabled { background:#888; cursor:not-allowed; transform:none; }
+
+  .btn-center-row { display:flex; justify-content:center; margin-top:30px; }
+
+  /* fade transition */
+  .page { animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ===== MOBILE HAMBURGER & OVERLAY ===== */
+  .mob-hamburger {
+    display: none;
+    position: fixed;
+    right: 16px;
+    bottom: 76px;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--white-card);
+    border: none;
+    align-items: center; justify-content: center;
+    font-size: 20px; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.28);
+    z-index: 1000;
+    transition: transform .2s;
+    font-weight: 700;
+    color: var(--dark-green);
+  }
+  .mob-hamburger:hover { transform: scale(1.08); }
+
+  .mob-menu-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 998;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 90px;
+  }
+  .mob-menu-overlay.open { display: flex; animation: fadeIn .2s ease; }
+
+  .mob-menu-popup {
+    background: var(--white-card);
+    border-radius: 20px;
+    padding: 8px 10px 12px;
+    min-width: 220px;
+    display: flex; flex-direction: column; gap: 2px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.22);
+    animation: slideUp .25s ease;
+  }
+  @keyframes slideUp {
+    from { opacity:0; transform:translateY(16px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .mob-menu-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px; cursor: pointer;
+    border-radius: 12px; transition: background .15s;
+    font-weight: 600; font-size: 16px; color: var(--text-dark);
+    text-decoration: none;
+  }
+  .mob-menu-item:hover { background: rgba(0,0,0,0.06); }
+  .mob-menu-item .mi-icon { font-size: 20px; }
+  .mob-menu-divider {
+    height: 1px; background: var(--warm-beige);
+    margin: 4px 10px;
+  }
+  .mob-menu-section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: .8px;
+    color: var(--text-muted); text-transform: uppercase;
+    padding: 8px 16px 2px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+
+    /* ---- HEADER ---- */
+    .header {
+      padding: 10px 16px;
+      justify-content: center;
+      position: relative;
+    }
+    .header-nav  { display: none; }
+    .header-right{ display: none; }
+    .logo-text   { font-size: 20px; letter-spacing: 1px; }
+    .logo-circle { width: 42px; height: 42px; font-size: 7px; }
+    .mob-hamburger{ display: flex; }
+
+    /* ---- LANDING PAGE ---- */
+    #page-landing .body {
+      flex-direction: column-reverse;
+    }
+    .landing-left {
+      width: 100%;
+      padding: 28px 20px 48px;
+    }
+    .landing-headline { font-size: 36px; }
+    .landing-sub      { font-size: 15px; }
+    .landing-side-text{ display: none; }
+    .landing-underline{ width: 60px; }
+
+    .landing-right {
+      flex: none;
+      height: 60vw;
+      min-height: 240px;
+      max-height: 320px;
+    }
+    .food-hero {
+      width: min(72vw, 280px);
+      height: min(72vw, 280px);
+    }
+    .food-hero img {
+      width:  min(60vw, 230px) !important;
+      height: min(60vw, 230px) !important;
+    }
+
+    /* ---- LOGIN PAGE ---- */
+    #page-login .body { flex-direction: column-reverse; }
+    .login-left {
+      width: 100%;
+      padding: 32px 20px 48px;
+    }
+    .login-title-jp { font-size: 32px; }
+    .login-right {
+      flex: none;
+      height: 52vw;
+      min-height: 200px;
+      max-height: 260px;
+    }
+    .login-food-stack { gap: 8px; }
+    .login-food-stack img:nth-child(1){
+      width:  min(28vw,110px) !important;
+      height: min(28vw,110px) !important;
+    }
+    .login-food-stack img:nth-child(2){
+      width:  min(22vw,85px) !important;
+      height: min(22vw,85px) !important;
+      margin-bottom: 24px !important;
+    }
+    .login-food-stack img:nth-child(3){
+      width:  min(26vw,100px) !important;
+      height: min(26vw,100px) !important;
+    }
+    .btn-signin-main { width: 80%; }
+    .login-alt { gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .btn-alt   { padding: 10px 16px; font-size: 13px; }
+
+    /* ---- ORDER LAYOUT (all order pages) ---- */
+    .order-layout { flex-direction: column; }
+
+    .order-sidebar {
+      width: 100%;
+      padding: 12px 16px 14px;
+    }
+
+    .user-badge {
+      width: fit-content;
+      width: -moz-fit-content;
+      margin-left: auto;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+    }
+    .user-avatar { width: 30px; height: 30px; font-size: 15px; }
+    .user-name   { font-size: 13px; }
+
+    .sidebar-title { font-size: 26px; margin-bottom: 6px; }
+    .sidebar-sub   { font-size: 13px; }
+    .sidebar-divider { margin: 8px 0 10px; }
+
+    .order-main { padding: 16px !important; flex: 1; }
+
+    /* ---- MENU SIDEBAR TABS → horizontal ---- */
+    .menu-sidebar-tabs {
+      flex-direction: row;
+      gap: 8px;
+      overflow-x: auto;
+      margin-top: 0 !important;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .menu-sidebar-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1;
+      min-width: max-content;
+      padding: 9px 14px;
+      font-size: 13px;
+      text-align: center;
+      white-space: nowrap;
+      border-radius: 10px;
+    }
+    .tab-underline {
+      left: 50%; transform: translateX(-50%);
+      width: 55%; bottom: 2px;
+    }
+
+    /* ---- MENU GRID → single column ---- */
+    .menu-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .menu-food-img { width: 68px; height: 68px; }
+    .menu-card-name{ font-size: 15px; }
+    .menu-desc     { font-size: 12px; }
+    .menu-bottom-row { margin-top: 16px; }
+
+    /* ---- ORDER TYPE ---- */
+    .order-type-cards { gap: 14px; justify-content: center; }
+    .type-card {
+      padding: 24px 20px;
+      flex: 1; min-width: 120px; max-width: 160px;
+    }
+    .type-card .icon  { font-size: 42px; }
+    .type-card .label { font-size: 14px; }
+    .btn-center-row { margin-top: 24px; }
+
+    /* ---- PAYMENT CARDS ---- */
+    .payment-cards {
+      flex-wrap: wrap; gap: 12px; justify-content: center;
+    }
+    .pay-card { min-width: 100px; padding: 18px 14px; }
+
+    /* ---- QRIS ---- */
+    .qris-container {
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 16px !important;
+      max-width: 100% !important;
+      padding: 20px !important;
+    }
+    .qr-box { width: 200px !important; height: 200px !important; }
+    .qris-info { width: 100%; text-align: center; }
+    .qris-amount { font-size: 26px; text-align: center; }
+    .qris-works  { text-align: center; }
+    .qris-partners { max-width: 260px; margin: 0 auto; }
+    /* hide intl partners on mobile (match mobile mockup) */
+    .qris-works, .qris-partners { display: none; }
+
+    /* QRIS sidebar: compact row */
+    #page-qris .order-sidebar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+    }
+    #page-qris .order-sidebar .user-badge {
+      margin-left: 0; margin-bottom: 0;
+    }
+
+    /* ---- REVIEW ---- */
+    .review-items { padding: 18px 14px; }
+    .review-row   { font-size: 14px; padding: 12px 0; }
+    .review-total { font-size: 16px; padding: 14px 16px; }
+    .btn-edit     { font-size: 14px; padding: 12px 20px; }
+
+    /* ---- RECEIPT ---- */
+    .receipt-card  { padding: 24px 16px; }
+    .order-num     { font-size: 44px; }
+    .receipt-title { font-size: 18px; }
+
+    /* ---- MEMBER ---- */
+    .points-vouchers { flex-direction: column; gap: 10px; }
+    .promo-banner    { height: 90px; }
+
+    /* ---- TICKER ---- */
+    .ticker {
+      padding: 10px 16px;
+      font-size: 12px;
+      gap: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .ticker-arrow { display: none; }
+
+    /* ---- BUTTONS ---- */
+    .btn-red { padding: 14px 28px; font-size: 14px; }
+
+    /* success ring */
+    .success-ring {
+      width: 110px !important;
+      height: 110px !important;
+      font-size: 56px !important;
+    }
+
+    /* qr-code-box in success */
+    .qr-code-box img {
+      width: 120px !important;
+      height: 120px !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+
+<!-- ===== MOBILE HAMBURGER BUTTON ===== -->
+<button class="mob-hamburger" id="hamburgerBtn" onclick="toggleMobMenu()" aria-label="Open menu">&#9776;</button>
+
+<!-- ===== MOBILE MENU OVERLAY ===== -->
+<div class="mob-menu-overlay" id="mobMenuOverlay" onclick="closeMobMenuOverlay(event)">
+  <div class="mob-menu-popup">
+    <div class="mob-menu-item" onclick="goTo('page-login');toggleMobMenu()">
+      <span class="mi-icon">&#10145;</span> Sign in
+    </div>
+    <div class="mob-menu-divider"></div>
+    <div class="mob-menu-section-label">Location</div>
+    <div class="mob-menu-divider"></div>
+    <div class="mob-menu-item" onclick="toggleMobMenu()">
+      <span class="mi-icon">&#127836;</span> Menu
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 1: LANDING ===== -->
+<div class="page active" id="page-landing">
+  <div class="header">
+    <div class="header-nav">
+      <a href="#">LOCATION</a>
+      <span style="color:rgba(255,255,255,0.4)">|</span>
+      <a href="#">MENU</a>
+    </div>
+    <div class="header-center">
+      <div class="logo-circle">オウィ<br>チャン</div>
+      <div class="logo-text">OU~ICHAN</div>
+    </div>
+    <div class="header-right">
+      <button class="btn-signin" onclick="goTo('page-login')">Sign in ➜</button>
+      <button class="btn-order-now" onclick="goTo('page-login')">ORDER NOW</button>
+    </div>
+  </div>
+  <div class="body" style="display:flex;flex:1;">
+    <div class="landing-left">
+      <div class="landing-side-text">
+        美<br>味<br>し<br>い<div class="landing-side-dot"></div>新<br>鮮
+      </div>
+      <h1 class="landing-headline">Warmth in<br>every bowl.</h1>
+      <div class="landing-underline"></div>
+      <p class="landing-sub">Find your comfort,<br>in our delightful dishes.</p>
+      <button class="btn-red" onclick="goTo('page-login')">ORDER NOW</button>
+    </div>
+    <div class="landing-right seigaiha">
+      <div class="food-hero">
+        <img src="https://i.imgur.com/VgsUaDD.jpg" alt="Hero Bowl" style="width:420px;height:420px;border-radius:50%;object-fit:cover;position:relative;z-index:1;box-shadow:0 20px 60px rgba(0,0,0,0.35);" onerror="this.outerHTML='<div style=\'font-size:200px;position:relative;z-index:1\'>🍜</div>'">
+      </div>
+    </div>
+  </div>
+  <div class="ticker">
+    <span class="ticker-label">TODAY'S DEAL!</span>
+    <span>Grilled Gyoza + Yuzu Honey Lemonade for just Rp65.000</span>
+    <span class="ticker-arrow">Grab the deals →</span>
+  </div>
+</div>
+
+<!-- ===== PAGE 2: LOGIN ===== -->
+<div class="page" id="page-login">
+  <div class="header">
+    <div></div>
+    <div class="header-center">
+      <div class="logo-circle">オウィ<br>チャン</div>
+      <div class="logo-text">OU~ICHAN</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="body" style="display:flex;flex:1;">
+    <div class="login-left">
+      <div class="login-title-jp">こんにちは!</div>
+      <div class="login-title-en">Welcome!</div>
+      <input class="input-field" type="text" id="input-user" placeholder="Email / Phone">
+      <input class="input-field" type="password" placeholder="Password">
+      <button class="btn-signin-main" onclick="doLogin()">Sign In</button>
+      <div class="login-divider">also, you can choose</div>
+      <div class="login-alt">
+        <button class="btn-alt" onclick="doGuest()">👥 Guest</button>
+        <button class="btn-alt" onclick="doGuest()">🔵 Sign in with Google</button>
+      </div>
+    </div>
+    <div class="login-right seigaiha">
+      <div class="login-food-stack">
+        <img src="https://i.imgur.com/CUEOdFH.jpg" alt="curry rice" style="width:200px;height:200px;border-radius:50%;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,0.3);" onerror="this.outerHTML='<span style=\'font-size:120px\'>🍱</span>'">
+        <img src="https://i.imgur.com/VgsUaDD.jpg" alt="gyoza" style="width:150px;height:150px;border-radius:50%;object-fit:cover;margin-bottom:50px;box-shadow:0 10px 30px rgba(0,0,0,0.3);" onerror="this.outerHTML='<span style=\'font-size:90px;margin-bottom:40px\'>🥟</span>'">
+        <img src="https://i.imgur.com/AwL1bR8.jpg" alt="udon" style="width:180px;height:180px;border-radius:50%;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,0.3);" onerror="this.outerHTML='<span style=\'font-size:120px\'>🍜</span>'">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: ORDER TYPE ===== -->
+<div class="page" id="page-ordertype">
+  <div class="header">
+    <div></div>
+    <div class="header-center">
+      <div class="logo-circle">オウィ<br>チャン</div>
+      <div class="logo-text">OU~ICHAN</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="order-layout">
+    <div class="order-sidebar">
+      <div class="user-badge">
+        <div class="user-avatar">👤</div>
+        <div>
+          <div style="font-size:12px;color:var(--text-muted)">Hello,</div>
+          <div class="user-name" id="display-name">Dekisugi</div>
+        </div>
+      </div>
+      <div class="sidebar-title">Order<br>Type</div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-sub">Dine in or take away?<br>Choose as you wish</div>
+    </div>
+    <div class="order-main seigaiha" style="justify-content:center;align-items:center;flex-direction:column;">
+      <div class="order-type-cards">
+        <div class="type-card selected" id="card-dinein" onclick="selectType('dinein')">
+          <div class="check">✓</div>
+          <div class="icon">🪑</div>
+          <div class="label">Dine In</div>
+        </div>
+        <div class="type-card" id="card-takeaway" onclick="selectType('takeaway')">
+          <div class="check">✓</div>
+          <div class="icon">🛍️</div>
+          <div class="label">Take Away</div>
+        </div>
+      </div>
+      <button class="btn-red" onclick="goTo('page-menu-main')">CONTINUE</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 4: MENU – MAIN COURSE ===== -->
+<div class="page" id="page-menu-main">
+  <div class="header">
+    <div></div>
+    <div class="header-center">
+      <div class="logo-circle">オウィ<br>チャン</div>
+      <div class="logo-text">OU~ICHAN</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="order-layout">
+    <div class="order-sidebar">
+      <div class="user-badge">
+        <div class="user-avatar">👤</div>
+        <div><div style="font-size:12px;color:var(--text-muted)">Hello,</div><div class="user-name" id="dn2">Dekisugi</div></div>
+      </div>
+      <div class="menu-sidebar-tabs">
+        <button class="tab-btn active" id="tab-main" onclick="goMenu('main')">Main Course<div class="tab-underline"></div></button>
+        <button class="tab-btn" id="tab-side" onclick="goMenu('side')">Side Dish</button>
+        <button class="tab-btn" id="tab-drinks" onclick="goMenu('drinks')">Drinks</button>
+      </div>
+    </div>
+    <div class="order-main seigaiha" style="padding:30px;">
+      <div class="menu-grid" id="grid-main">
+        <!-- populated by JS -->
+      </div>
+      <div class="menu-bottom-row">
+        <div class="cart-badge" id="cart-badge-main">0 🛒</div>
+        <button class="btn-red" onclick="goMenu('side')" id="btn-next-main">NEXT</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 5: MENU – SIDE DISH ===== -->
+<div class="page" id="page-menu-side">
+  <div class="header">
+    <div></div>
+    <div class="header-center">
+      <div class="logo-circle">オウィ<br>チャン</div>
+      <div class="logo-text">OU~ICHAN</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="order-layout">
+    <div class="order-sidebar">
+      <div class="user-badge">
+        <div class="user-avatar">👤</div>
+        <div><div style="font-size:12px;color:var(--text-muted)">Hello,</div><div class="user-name" id="dn3">Dekisugi</div></div>
+      </div>
+      <div class="menu-sidebar-tabs">
+        <button class="tab-btn" id="tab-main2" onclick="goMenu('main')">Main Course</button>
+        <button class="tab-btn active" id="tab-side2" onclick="goMenu('side')">Side Dish<div class="tab-underline"></div></button>
+        <button class="tab-btn" id="tab-drinks2" onclick="goMenu('drinks')">Drinks</button>
+      </div>
+    </div>
+    <div class="order-main seigaiha" style="padding:30px;">
+      <div class="menu-grid" id="grid-side"></div>
+      <div class="menu-bottom-row">
+        <div class="cart-badge" id="cart-badge-side">0 🛒</div>
+        <button class="btn-red" onclick="goMenu('drinks')">NEXT</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 6: MENU – DRINKS ===== -->
+<div class="page" id="page-menu-drinks">
+  <div class="header">
+    <div></div>
+    <div class="header-center">
+      <div class="logo-circle">オウィ<br>チャン</div>
+      <div class="logo-text">OU~ICHAN</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="order-layout">
+    <div class="order-sidebar">
+      <div class="user-badge">
+        <div class="user-avatar">👤</div>
+        <div><div style="font-size:12px;color:var(--text-muted)">Hello,</div><div class="user-name" id="dn4">Dekisugi</div></div>
+      </div>
+      <div class="menu-sidebar-tabs">
+        <button class="tab-btn" onclick="goMenu('main')">Main Course</button>
+        <button class="tab-btn" onclick="goMenu('side')">Side Dish</button>
+        <button class="tab-btn active" onclick="goMenu('drinks')">Drinks<div class="tab-underline"></div></button>
+      </div>
+    </div>
+    <div class="order-main seigaiha" style="padding:30px;">
+      <div class="menu-grid" id="grid-drinks"></div>
+      <div class="menu-bottom-row">
+        <div class="cart-badge" id="cart-badge-drinks">0 🛒</div>
+        <button class="btn-red" onclick="goReview()">CHECK OUT</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 7: ORDER REVIEW ===== -->
+<div class="page" id="page-review">
+  <div class="header">
+    <div></div>
+    <div class="header-center">
+      <div class="logo-circle">オウィ<br>チャン</div>
+      <div class="logo-text">OU~ICHAN</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="order-layout">
+    <div class="order-sidebar">
+      <div class="user-badge">
+        <div class="user-avatar">👤</div>
+        <div><div style="font-size:12px;color:var(--text-muted)">Hello,</div><div class="user-name" id="dn5">Dekisugi</div></div>
+      </div>
+      <div style="margin-top:30px;">
+        <div class="sidebar-title">Order<br>Reviews</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-sub">Please make sure<br>your order is correct</div>
+      </div>
+      <div style="margin-top:auto;padding-top:40px;width:100%;">
+        <button class="btn-edit" onclick="goMenu('main')">Edit Order</button>
+      </div>
+    </div>
+    <div class="order-main seigaiha" style="padding:40px;justify-content:center;">
+      <div class="review-items" id="review-items-list"></div>
+      <div class="review-total" id="review-total"></div>
+      <div class="btn-center-row">
+        <button class="btn-red" onclick="goTo('page-payment')">PROCEED TO PAYMENT</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 8: PAYMENT METHOD ===== -->
+<div class="page" id="page-payment">
+  <div class="header">
+    <div></div>
+    <div class="header-center">
+      <div class="logo-circle">オウィ<br>チャン</div>
+      <div class="logo-text">OU~ICHAN</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="order-layout">
+    <div class="order-sidebar">
+      <div class="user-badge">
+        <div class="user-avatar">👤</div>
+        <div><div style="font-size:12px;color:var(--text-muted)">Hello,</div><div class="user-name" id="dn6">Dekisugi</div></div>
+      </div>
+      <div style="margin-top:30px;">
+        <div class="sidebar-title">Payment<br>Method</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-sub">Choose your preferred<br>payment method</div>
+      </div>
+    </div>
+    <div class="order-main seigaiha" style="justify-content:center;align-items:center;flex-direction:column;padding:40px;">
+      <div class="payment-cards">
+        <div class="pay-card selected" id="pay-qris" onclick="selectPay('qris')">
+          <div class="check">✓</div>
+          <div class="pay-icon">⬛</div>
+          <div class="pay-label">QRIS</div>
+        </div>
+        <div class="pay-card" id="pay-card" onclick="selectPay('card')">
+          <div class="check">✓</div>
+          <div style="display:flex;gap:6px;font-size:28px;align-items:center;">
+            <span style="color:#1a1f71;font-weight:900;font-size:22px;">VISA</span>
+            <span style="font-size:32px;">🔴</span>
+          </div>
+          <div class="pay-label">Card</div>
+        </div>
+        <div class="pay-card" id="pay-cash" onclick="selectPay('cash')">
+          <div class="check">✓</div>
+          <div class="pay-icon">💵</div>
+          <div class="pay-label">Cash at</div>
+          <div class="pay-sublabel">Counter</div>
+        </div>
+      </div>
+      <button class="btn-red" onclick="goTo('page-qris')">PROCEED TO PAYMENT</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 9: QRIS PAYMENT ===== -->
+<div class="page" id="page-qris">
+  <div class="header">
+    <div></div>
+    <div class="header-center">
+      <div class="logo-circle">オウィ<br>チャン</div>
+      <div class="logo-text">OU~ICHAN</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="order-layout">
+    <div class="order-sidebar" style="justify-content:center;">
+      <div class="user-badge">
+        <div class="user-avatar">👤</div>
+        <div><div style="font-size:12px;color:var(--text-muted)">Hello,</div><div class="user-name" id="dn7">Dekisugi</div></div>
+      </div>
+      <div style="margin-top:auto;">
+        <div style="font-size:40px;font-weight:900;color:#fff;letter-spacing:2px;">⬛RIS</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-sub">Pay your order with QRIS</div>
+      </div>
+    </div>
+    <div class="order-main seigaiha" style="justify-content:center;align-items:center;flex-direction:column;padding:40px;">
+      <div class="qris-container" id="qris-scan-view">
+        <div class="qr-box">
+          <div class="qr-scanlines"></div>
+          <div class="qr-corner tl"></div>
+          <div class="qr-corner tr"></div>
+          <div class="qr-corner bl"></div>
+          <div class="qr-corner br"></div>
+          <img src="https://i.imgur.com/xtF2qGr.jpg" alt="QR Code" style="width:160px;height:160px;object-fit:contain;position:relative;z-index:1;" onerror="this.outerHTML='<span style=\'font-size:80px;position:relative;z-index:1\'>📱</span>'">
+        </div>
+        <div class="qris-info">
+          <div class="qris-amount" id="qris-amount">Rp0</div>
+          <div class="qris-works">Also works internationally with :</div>
+          <div class="qris-partners">
+            <div class="partner-badge">SG QR+</div>
+            <div class="partner-badge">JPQR</div>
+            <div class="partner-badge">THAI QR</div>
+            <div class="partner-badge">Alipay+</div>
+            <div class="partner-badge">DuitNow</div>
+            <div class="partner-badge">UnionPay</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success view -->
+      <div class="qris-container" id="qris-success-view" style="display:none;">
+        <div class="qr-code-box">
+          <div class="qr-corner tl"></div><div class="qr-corner tr"></div>
+          <div class="qr-corner bl"></div><div class="qr-corner br"></div>
+          <img src="https://i.imgur.com/xtF2qGr.jpg" alt="QR"
+            style="width:154px;height:154px;object-fit:contain;position:relative;z-index:1;"
+            onerror="this.outerHTML='<div style=\'font-size:72px;display:flex;align-items:center;justify-content:center;width:154px;height:154px;\'>📱</div>'">
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+          <div class="success-ring">✓</div>
+          <div class="success-time" id="success-time">19 May 2026 · 10:30:05 WIB</div>
+          <div style="font-size:11.5px;color:var(--text-subdark);">Auto redirect within 5 seconds</div>
+        </div>
+      </div>
+
+      <button class="btn-checking" id="btn-check-status" onclick="simulatePayment()">
+        Checking Status<span class="dots-anim"></span>
+      </button>
+      <button class="btn-green" id="btn-payment-done" style="display:none;" onclick="goTo('page-receipt')">
+        PAYMENT COMPLETED
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 10: ORDER RECEIPT ===== -->
+<div class="page" id="page-receipt">
+  <div class="header">
+    <div></div>
+    <div class="header-center">
+      <div class="logo-circle">オウィ<br>チャン</div>
+      <div class="logo-text">OU~ICHAN</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="order-layout">
+    <div class="order-sidebar" style="justify-content:center;">
+      <div class="user-badge">
+        <div class="user-avatar">👤</div>
+        <div><div style="font-size:12px;color:var(--text-muted)">Hello,</div><div class="user-name" id="dn8">Dekisugi</div></div>
+      </div>
+      <div style="margin-top:30px;">
+        <div class="sidebar-title">Order<br>Receipt</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-sub">Kindly check your order<br>details and receipt</div>
+      </div>
+    </div>
+    <div class="order-main seigaiha" style="justify-content:center;align-items:center;padding:40px;">
+      <div class="receipt-card">
+        <div class="receipt-title">Thank You for Your Order! ✅</div>
+        <div class="order-num-box">
+          <div class="order-num-label">Order Number</div>
+          <div class="order-num" id="receipt-order-num">D-14</div>
+        </div>
+        <div class="receipt-meta" id="receipt-meta">
+          Order Type : Dine In<br>
+          Order Time : 19 May 2026 – 10:30:05 WIB
+        </div>
+        <button class="btn-download" onclick="downloadReceipt()">Download Receipt 📩</button>
+      </div>
+      <div class="btn-center-row">
+        <button class="btn-red" onclick="goTo('page-member')">Member & My Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 11: MEMBER & MY ORDER ===== -->
+<div class="page" id="page-member">
+  <div class="header">
+    <div></div>
+    <div class="header-center">
+      <div class="logo-circle">オウィ<br>チャン</div>
+      <div class="logo-text">OU~ICHAN</div>
+    </div>
+    <div></div>
+  </div>
+  <div class="order-layout">
+    <div class="order-sidebar" style="justify-content:center;">
+      <div class="user-badge">
+        <div class="user-avatar">👤</div>
+        <div><div style="font-size:12px;color:var(--text-muted)">Hello,</div><div class="user-name" id="dn9">Dekisugi</div></div>
+      </div>
+      <div style="margin-top:30px;">
+        <div class="sidebar-title">Member &<br>My Order</div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-sub">Find your order status,<br>points, and special deals</div>
+      </div>
+    </div>
+    <div class="member-main seigaiha">
+      <div class="status-card">
+        <div style="display:flex;align-items:center;gap:20px;">
+          <div style="flex:1;">
+            <div class="order-progress">
+              <div class="prog-step">
+                <div class="prog-icon">📋</div>
+              </div>
+              <div class="prog-line done"></div>
+              <div class="prog-step">
+                <div class="prog-icon inactive">🍳</div>
+              </div>
+              <div class="prog-line"></div>
+              <div class="prog-step">
+                <div class="prog-icon inactive">🍽️</div>
+              </div>
+            </div>
+            <div class="status-msg">We received your order. Our kitchen will prepare it shortly.</div>
+          </div>
+          <div class="order-num-tag">
+            <div class="small">Order Number</div>
+            <div class="big" id="member-order-num">D-14</div>
+          </div>
+        </div>
+      </div>
+      <div class="points-vouchers">
+        <div class="pv-card">
+          <div class="pv-icon">⭐</div>
+          <div>
+            <div class="pv-label">You Have</div>
+            <div class="pv-value">59.750 Points</div>
+          </div>
+        </div>
+        <div class="pv-card">
+          <div class="pv-icon">🎟️</div>
+          <div>
+            <div class="pv-label">You Have</div>
+            <div class="pv-value">3 Vouchers</div>
+          </div>
+        </div>
+      </div>
+      <div class="promo-banner">
+        <div class="promo-confetti"></div>
+        <img src="https://i.imgur.com/AwL1bR8.jpg" alt="food" style="width:120px;height:120px;object-fit:cover;border-radius:12px;position:relative;z-index:1;" onerror="this.outerHTML='<span style=\'font-size:50px\'>🍜</span>'">
+        <img src="https://i.imgur.com/GEyvMRV.jpg" alt="food" style="width:100px;height:100px;object-fit:cover;border-radius:12px;position:relative;z-index:1;" onerror="this.outerHTML='<span style=\'font-size:50px\'>🥟</span>'">
+        <img src="https://i.imgur.com/Nn4y9nQ.jpg" alt="food" style="width:110px;height:110px;object-fit:cover;border-radius:12px;position:relative;z-index:1;" onerror="this.outerHTML='<span style=\'font-size:50px\'>🍗</span>'">
+      </div>
+      <div style="text-align:center;padding-bottom:10px;">
+        <button class="btn-red" onclick="goTo('page-landing')">🏠 Back to Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+let userName = 'Dekisugi';
+let orderType = 'dinein';
+let selectedPay = 'qris';
+let cart = {}; // { itemId: qty }
+let orderNum = 'D-' + Math.floor(Math.random()*90+10);
+let paymentDone = false;
+
+// ===== MENU DATA =====
+const menuData = {
+  main: [
+    { id:'niku-udon', name:'Niku Udon', price:45000, img:'https://i.imgur.com/AwL1bR8.jpg', desc:'Mi udon kenyal dengan kuah dashi, dilengkapi premium beef slice dan Narutomaki' },
+    { id:'chicken-bm', name:'Chicken Buttermilk', price:27000, img:'https://i.imgur.com/pGW6edk.jpg', desc:'Ayam goreng dengan saus creamy buttermilk yang gurih, ditaburi irisan daun bawang segar' },
+    { id:'unagi', name:'Unagi Tamago Roll', price:68000, img:'https://i.imgur.com/DZQ0n3h.jpg', desc:'Ikan sidat panggang saus kabayaki dengan Tamagoyaki, dan taburan Katsuobushi' },
+    { id:'curry-udon', name:'Curry Udon', price:45000, img:'https://i.imgur.com/VgsUaDD.jpg', desc:'Kuah kari kental yang kaya rempah dengan irisan wortel manis dengan tekstur lembut' },
+    { id:'curry-rice', name:'Curry Rice', price:52000, img:'https://i.imgur.com/CUEOdFH.jpg', desc:'Perpaduan nasi hangat, saus kari bold, scrambled egg lembut, dan edamame segar' },
+    { id:'bibimbap', name:'Bibimbap', price:55000, img:'https://i.imgur.com/eLVyZ2L.jpg', desc:'Nasi campur Korea dengan sayuran warna-warni dengan half-boiled egg' },
+  ],
+  side: [
+    { id:'gyoza', name:'Grilled Gyoza', price:45000, img:'https://i.imgur.com/GEyvMRV.jpg', desc:'Pangsit berisi campuran daging ayam dan sayuran dipanggang' },
+    { id:'ebi-tempura', name:'Crispy Ebi Tempura', price:27000, img:'https://i.imgur.com/7OuTS0o.jpg', desc:'Udang yang dibalut dengan tepung tempura, digoreng hingga mekar dan renyah' },
+    { id:'siomay', name:'Siomay Ayam Jamur', price:35000, img:'https://i.imgur.com/05Esrer.jpg', desc:'Dimsum kukus dengan adonan ayam yang padat dan gurih dengan potongan jamur' },
+    { id:'hakau', name:'Hakau Udang', price:30000, img:'https://i.imgur.com/OQuhYff.jpg', desc:'Dimsum dengan kulit transparan yang tipis dan lentur, berisi udang utuh yang segar dan manis' },
+    { id:'karaage', name:'Chicken Karaage', price:52000, img:'https://i.imgur.com/Nn4y9nQ.jpg', desc:'Potongan paha ayam goreng yang dimarinasi dengan jahe dan bawang putih' },
+    { id:'pangsit-goreng', name:'Pangsit Goreng', price:35000, img:'https://i.imgur.com/eiKRD25.jpg', desc:'Pangsit goreng dengan isian ayam udang yang dibentuk unik' },
+  ],
+  drinks: [
+    { id:'ocha', name:'Ocha', price:25000, img:'https://i.imgur.com/x1qshkY.jpg', desc:'Seduhan daun teh hijau autentik Jepang pilihan yang menyajikan cita rasa bersih dan murni' },
+    { id:'yuzu', name:'Yuzu Honey Lemonade', price:27000, img:'https://i.imgur.com/yJhQBcT.jpg', desc:'Ekstrak buah Yuzu Jepang berpadu dengan madu murni dan kesegaran perasan lemon' },
+    { id:'omija', name:'Sparkling Omija Berry', price:35000, img:'https://i.imgur.com/3Q0cnLM.jpg', desc:'Minuman berkarbonasi segar yang memadukan ekstrak beri Omija Korea dengan soda premium' },
+    { id:'mugicha', name:'Ice Mugicha', price:30000, img:'https://i.imgur.com/1JuGFar.jpg', desc:'Teh gandum panggang yang disajikan dalam tekstur ice blended lembut dengan aroma smoky' },
+  ]
+};
+
+// ===== NAVIGATION =====
+function goTo(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0,0);
+  updateAllNames();
+  if(pageId === 'page-review') renderReview();
+  if(pageId === 'page-qris') {
+    document.getElementById('qris-amount').textContent = 'Rp' + formatRp(calcTotal());
+    document.getElementById('qris-scan-view').style.display = 'flex';
+    document.getElementById('qris-success-view').style.display = 'none';
+    document.getElementById('btn-check-status').style.display = 'flex';
+    document.getElementById('btn-payment-done').style.display = 'none';
+  }
+  if(pageId === 'page-receipt') {
+    document.getElementById('receipt-order-num').textContent = orderNum;
+    document.getElementById('member-order-num').textContent = orderNum;
+    const now = new Date();
+    const ts = now.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}) + ' – ' + now.toLocaleTimeString('id-ID') + ' WIB';
+    document.getElementById('receipt-meta').innerHTML = `Order Type : ${orderType === 'dinein' ? 'Dine In' : 'Take Away'}<br>Order Time : ${ts}`;
+  }
+}
+
+function updateAllNames() {
+  document.querySelectorAll('[id^="dn"], #display-name').forEach(el => { el.textContent = userName; });
+}
+
+// ===== LOGIN =====
+function doLogin() {
+  const v = document.getElementById('input-user').value.trim();
+  if(v) {
+    // take part before @ for email, else use as-is
+    let raw = v.includes('@') ? v.split('@')[0] : v;
+    // replace dots/underscores/hyphens with space, capitalize each word
+    raw = raw.replace(/[._\-]/g, ' ').replace(/\d+$/g, '').trim();
+    userName = raw.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || 'User';
+  }
+  goTo('page-ordertype');
+}
+function doGuest() { userName = 'Guest'; goTo('page-ordertype'); }
+
+// ===== ORDER TYPE =====
+function selectType(t) {
+  orderType = t;
+  document.getElementById('card-dinein').classList.toggle('selected', t==='dinein');
+  document.getElementById('card-takeaway').classList.toggle('selected', t==='takeaway');
+}
+
+// ===== MENU NAVIGATION =====
+function goMenu(tab) {
+  const map = { main:'page-menu-main', side:'page-menu-side', drinks:'page-menu-drinks' };
+  goTo(map[tab]);
+  renderMenuGrid(tab);
+  updateCartBadge();
+}
+
+function goReview() {
+  goTo('page-review');
+  renderReview();
+}
+
+function renderMenuGrid(tab) {
+  const grid = document.getElementById('grid-'+tab);
+  if(!grid) return;
+  grid.innerHTML = '';
+  menuData[tab].forEach(item => {
+    const qty = cart[item.id] || 0;
+    const div = document.createElement('div');
+    div.className = 'menu-card' + (qty>0?' selected':'');
+    div.id = 'card-'+item.id;
+    div.innerHTML = `
+      <div class="check">✓</div>
+      <div class="menu-card-top">
+        <img src="${item.img}" alt="${item.name}" class="menu-food-img" onerror="this.style.background='#c4b89a';this.src=''">
+        <div class="menu-card-info">
+          <div class="menu-card-name">${item.name}</div>
+          <div class="menu-price-badge">Rp${formatRp(item.price)}</div>
+        </div>
+      </div>
+      <div class="menu-desc">${item.desc}</div>
+      ${qty > 0
+        ? `<div class="menu-qty-row">
+            <button class="qty-btn minus" onclick="changeQty('${item.id}','${tab}',-1)">−</button>
+            <span class="qty-num" id="qty-${item.id}">${qty}</span>
+            <button class="qty-btn plus" onclick="changeQty('${item.id}','${tab}',1)">+</button>
+          </div>`
+        : `<button class="btn-add" onclick="changeQty('${item.id}','${tab}',1)">Add</button>`
+      }
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function changeQty(id, tab, delta) {
+  if(!cart[id]) cart[id] = 0;
+  cart[id] = Math.max(0, cart[id] + delta);
+  if(cart[id] === 0) delete cart[id];
+  renderMenuGrid(tab);
+  updateCartBadge();
+}
+
+function updateCartBadge() {
+  const total = Object.values(cart).reduce((a,b)=>a+b,0);
+  ['main','side','drinks'].forEach(t => {
+    const el = document.getElementById('cart-badge-'+t);
+    if(el) el.textContent = total + ' 🛒';
+  });
+}
+
+// ===== REVIEW =====
+function calcTotal() {
+  let t = 0;
+  const allItems = [...menuData.main,...menuData.side,...menuData.drinks];
+  Object.entries(cart).forEach(([id,qty])=>{
+    const item = allItems.find(i=>i.id===id);
+    if(item) t += item.price * qty;
+  });
+  return t;
+}
+
+function renderReview() {
+  const list = document.getElementById('review-items-list');
+  const totalEl = document.getElementById('review-total');
+  const allItems = [...menuData.main,...menuData.side,...menuData.drinks];
+  let html = '';
+  let total = 0;
+  Object.entries(cart).forEach(([id,qty])=>{
+    const item = allItems.find(i=>i.id===id);
+    if(!item) return;
+    const sub = item.price * qty;
+    total += sub;
+    html += `<div class="review-row">
+      <span>${item.name} <span class="review-qty-badge">x${qty}</span></span>
+      <span>Rp${formatRp(sub)}</span>
+    </div>`;
+  });
+  if(!html) html = '<div class="review-row"><span>No items selected</span></div>';
+  list.innerHTML = html;
+  totalEl.innerHTML = `<span>Total (Inc. Tax)</span><span>Rp${formatRp(total)}</span>`;
+}
+
+// ===== PAYMENT =====
+function selectPay(m) {
+  selectedPay = m;
+  ['qris','card','cash'].forEach(p=>{
+    document.getElementById('pay-'+p).classList.toggle('selected',p===m);
+  });
+}
+
+function simulatePayment() {
+  const btn = document.getElementById('btn-check-status');
+  btn.disabled = true;
+  btn.innerHTML = 'Processing<span class="dots-anim"></span>';
+  setTimeout(()=>{
+    document.getElementById('qris-scan-view').style.display = 'none';
+    document.getElementById('qris-success-view').style.display = 'flex';
+    btn.style.display = 'none';
+    document.getElementById('btn-payment-done').style.display = 'block';
+    const now = new Date();
+    document.getElementById('success-time').textContent =
+      now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) + ' · ' + now.toLocaleTimeString() + ' WIB';
+    setTimeout(()=>goTo('page-receipt'), 5000);
+  }, 2500);
+}
+
+// ===== HELPERS =====
+function formatRp(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+
+function downloadReceipt() {
+  const allItems = [...menuData.main,...menuData.side,...menuData.drinks];
+  let lines = [`OU~ICHAN RESTAURANT\n`, `Order Number: ${orderNum}\n`, `Type: ${orderType==='dinein'?'Dine In':'Take Away'}\n\n`];
+  Object.entries(cart).forEach(([id,qty])=>{
+    const item = allItems.find(i=>i.id===id);
+    if(item) lines.push(`${item.name} x${qty}  Rp${formatRp(item.price*qty)}\n`);
+  });
+  lines.push(`\nTOTAL: Rp${formatRp(calcTotal())}\n`);
+  const blob = new Blob(lines, {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ouichan-receipt-${orderNum}.txt`;
+  a.click();
+}
+
+// ===== INIT =====
+// Global image fallback — if any img fails to load due to CORS/hotlink, show a food placeholder color
+document.addEventListener('error', function(e) {
+  if(e.target.tagName === 'IMG') {
+    const el = e.target;
+    el.style.background = 'linear-gradient(135deg, #c4b89a, #a89070)';
+    el.style.border = 'none';
+    el.removeAttribute('src');
+    // Insert emoji fallback
+    const span = document.createElement('span');
+    span.style.cssText = 'font-size:28px;display:flex;align-items:center;justify-content:center;width:100%;height:100%;';
+    span.textContent = '🍜';
+    el.parentNode.insertBefore(span, el);
+    el.style.display = 'none';
+  }
+}, true);
+
+renderMenuGrid('main');
+renderMenuGrid('side');
+renderMenuGrid('drinks');
+
+// ===== MOBILE HAMBURGER =====
+function toggleMobMenu() {
+  const overlay = document.getElementById('mobMenuOverlay');
+  const btn     = document.getElementById('hamburgerBtn');
+  overlay.classList.toggle('open');
+  btn.innerHTML = overlay.classList.contains('open') ? '&times;' : '&#9776;';
+}
+function closeMobMenuOverlay(e) {
+  if(e.target === document.getElementById('mobMenuOverlay')) {
+    document.getElementById('mobMenuOverlay').classList.remove('open');
+    document.getElementById('hamburgerBtn').innerHTML = '&#9776;';
+  }
+}
+
+</script>
+</body>
+</html>
